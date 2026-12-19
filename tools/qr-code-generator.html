@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator — Create & Download QR Codes Free | NestTools</title>
+<meta name="description" content="Generate a QR code for any link, text, email or phone number and download it as a PNG image. Free QR code generator with no sign-up and no expiry.">
+<!-- GA4-ANALYTICS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#0f766e;--accent2:#14b8a6;--dark:#0f2a2e;--muted:#5b6b6e;--bg:#f6f9f8;--card:#fff;--border:#dce8e5;--radius:14px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.55}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.nav{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;color:var(--dark)}
+.logo:hover{text-decoration:none}.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;margin-left:auto}nav a{color:var(--dark);font-weight:600}nav a:hover{color:var(--accent);text-decoration:none}
+main{max-width:1080px;margin:0 auto;padding:36px 20px 56px}
+.hero{text-align:center;padding:44px 16px 36px}
+.hero h1{font-size:2.6rem;line-height:1.15;margin-bottom:14px}.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:640px;margin:0 auto 26px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;padding:12px 26px;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer}
+.btn:hover{background:#0b5e57;text-decoration:none}.btn.secondary{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn.small{padding:8px 16px;font-size:.92rem}
+.hero .btn{margin:4px}
+h1.page{font-size:2.1rem;margin-bottom:8px}.subtitle{color:var(--muted);margin-bottom:28px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:block;color:var(--dark);transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 8px 24px rgba(15,118,110,.14);transform:translateY(-2px);text-decoration:none}
+.card .icon{width:48px;height:48px;border-radius:12px;background:#e6f4f1;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card h2,.card h3{font-size:1.15rem;margin-bottom:6px}.card p{color:var(--muted);font-size:.95rem}
+.tool{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:28px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--dark)}
+textarea{min-height:150px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
+.checks{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}.checks label{display:flex;align-items:center;gap:7px;margin:0;font-weight:500}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.result{background:#e6f4f1;border-radius:10px;padding:18px;margin-top:20px;font-size:1.05rem;word-break:break-word}
+.result:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:20px}
+.stat{background:#e6f4f1;border-radius:10px;padding:16px;text-align:center}.stat b{display:block;font-size:1.6rem;color:var(--accent)}.stat span{color:var(--muted);font-size:.9rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.about{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px}.about h2{font-size:1.25rem;margin-bottom:8px}.about p{color:var(--muted)}
+footer{background:#fff;border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--muted)}
+footer .flinks{margin-bottom:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.error{color:#b91c1c}.ok{color:var(--accent);font-weight:700}
+@media(max-width:600px){.hero h1{font-size:2rem}.tool{padding:20px}nav{gap:16px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="../index.html"><svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 30c6 6 12 9 18 9s12-3 18-9c-3 8-9 13-18 13S9 38 6 30z" fill="#0f766e"/><path d="M10 26c4 4 9 6 14 6s10-2 14-6c-2 6-7 9-14 9s-12-3-14-9z" fill="#14b8a6"/><path d="M24 6c6 2 9 7 9 13-6-1-10-5-11-11 0-1 1-2 2-2z" fill="#14b8a6"/><path d="M23 8c-5 2-7 6-7 11 5-1 8-4 9-9 0-1-1-2-2-2z" fill="#0f766e"/></svg>Nest<span>Tools</span></a>
+<nav><a href="../index.html">Home</a><a href="index.html">Tools</a><a href="https://nesttools.github.io/games/">Games</a></nav>
+</div></header>
+<main>
+<h1 class="page">QR Code Generator</h1>
+<p class="subtitle">Turn any link or text into a downloadable QR code.</p>
+<div class="tool"><label for="qrText">Link or text</label>
+<input type="text" id="qrText" placeholder="https://example.com" value="https://nesttools.github.io/">
+<label for="qrSize">Size</label>
+<select id="qrSize"><option value="200">Small (200 x 200)</option><option value="300" selected>Medium (300 x 300)</option><option value="450">Large (450 x 450)</option></select>
+<div class="actions">
+<button class="btn" id="qrGen">Generate QR Code</button>
+<button class="btn secondary" id="qrDownload">Download PNG</button>
+</div>
+<div class="result" id="qrMsg"></div>
+<div id="qrBox" style="display:flex;justify-content:center;padding:24px 0"></div></div>
+<section class="about"><h2>How to use</h2><p>Enter a website link, plain text, email address or phone number, choose a size, and click Generate. Then download the QR code as a PNG image to print on flyers, menus, business cards or packaging. Codes created here never expire and have no scan limits.</p></section>
+<script>
+var box=document.getElementById('qrBox'),msg=document.getElementById('qrMsg');
+function genQr(){
+ var text=document.getElementById('qrText').value.trim();
+ var size=parseInt(document.getElementById('qrSize').value,10);
+ box.innerHTML='';
+ if(!text){msg.innerHTML='<span class="error">Please enter a link or text first.</span>';return;}
+ if(typeof QRCode==='undefined'){msg.innerHTML='<span class="error">QR library failed to load. Check your connection and refresh.</span>';return;}
+ try{
+  new QRCode(box,{text:text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M});
+  msg.innerHTML='<span class="ok">QR code ready — scan it to test, or download the PNG.</span>';
+ }catch(e){
+  msg.innerHTML='<span class="error">That text is too long for a QR code. Please shorten it.</span>';
+ }
+}
+document.getElementById('qrGen').addEventListener('click',genQr);
+document.getElementById('qrSize').addEventListener('change',genQr);
+document.getElementById('qrDownload').addEventListener('click',function(){
+ var canvas=box.querySelector('canvas'),img=box.querySelector('img');
+ var url=canvas?canvas.toDataURL('image/png'):(img?img.src:'');
+ if(!url){msg.innerHTML='<span class="error">Generate a QR code first.</span>';return;}
+ var a=document.createElement('a');a.href=url;a.download='nesttools-qr-code.png';
+ document.body.appendChild(a);a.click();document.body.removeChild(a);
+});
+genQr();
+</script>
+</main>
+<footer>
+<div class="flinks"><a href="../index.html">Home</a><a href="index.html">Tools</a><a href="https://nesttools.github.io/games/">Games</a></div>
+<p>&copy; 2026 NestTools. Free online tools and games — no sign-up needed.</p>
+</footer>
+</body>
+</html>
